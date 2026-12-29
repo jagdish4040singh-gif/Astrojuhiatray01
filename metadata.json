@@ -1,0 +1,6 @@
+{
+  "name": "Astro Juhi Atray — Vedic Astrology",
+  "description": "वैदिक ज्योतिष, कुंडली विश्लेषण, राहु-केतु महादशा, दैनिक राशिफल, अंक ज्योतिष और सकारात्मक आध्यात्मिक मार्गदर्शन के लिए Astro Juhi Atray वेबसाइट।",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

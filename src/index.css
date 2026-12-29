@@ -1,0 +1,248 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #2c2822;
+  --ink-soft: #433e36;
+  --muted: #615b50;
+  --accent: #f1e135;
+  --accent2: #e2ca19;
+  --accent-deep: #6e5900;
+  --accent-gold: #8c7200;
+  --paper: #fcfbf5;
+  --cream: #fff8cf;
+  --parchment: #faf7e8;
+  --studio-bg: #1f1c17;
+  --studio-surface: #28241e;
+  --line: rgba(44, 40, 34, 0.12);
+  --line-warm: #e4d77e;
+  --line-strong: #d4c356;
+  --glass: rgba(255, 255, 255, 0.88);
+  --result-bg: #f3f7eb;
+  --result-border: #bfd69e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    background:
+      radial-gradient(1100px 600px at 88% -8%, rgba(241, 225, 53, 0.22), transparent 62%),
+      radial-gradient(900px 520px at 6% 14%, rgba(255, 248, 199, 0.65), transparent 60%),
+      linear-gradient(180deg, #ffffff 0%, #fcfbf5 38%, #faf7e8 100%);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: #f1e135;
+    color: #24211b;
+  }
+
+  :focus-visible {
+    outline: 2px solid #6e5900;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: "Noto Serif Devanagari", "Cormorant Garamond", Georgia, serif;
+}
+
+.font-wordmark {
+  font-family: "Cormorant Garamond", "Noto Serif Devanagari", Georgia, serif;
+}
+
+.font-vedic {
+  font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature orbital Vedic artwork matching the attached Astro Juhi Atray reference */
+.hero-art-panel {
+  background:
+    radial-gradient(circle at 50% 46%, #fffbe0 0 18%, transparent 19%),
+    linear-gradient(148deg, #fdf5b0 0%, #f1da3e 65%, #dfc214 100%);
+  border: 1px solid #dfd060;
+  box-shadow: 0 24px 60px rgba(140, 114, 0, 0.14);
+}
+
+.vedic-orbit-ring::before,
+.vedic-orbit-ring::after {
+  content: "";
+  position: absolute;
+  border: 1px dashed rgba(130, 108, 0, 0.52);
+  border-radius: 9999px;
+  inset: 22px;
+  pointer-events: none;
+}
+
+.vedic-orbit-ring::before {
+  transform: rotate(35deg) scaleX(0.55);
+}
+
+.vedic-orbit-ring::after {
+  transform: rotate(-35deg) scaleX(0.55);
+}
+
+@keyframes slowOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes counterOrbit {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes heroBannerDrift {
+  0% {
+    transform: scale(1) translateY(0%);
+  }
+  50% {
+    transform: scale(1.028) translateY(-0.6%);
+  }
+  100% {
+    transform: scale(1) translateY(0%);
+  }
+}
+
+@keyframes editorialRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes rashiPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.95);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.012);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-slow-orbit {
+  animation: slowOrbit 42s linear infinite;
+}
+
+.animate-counter-orbit {
+  animation: counterOrbit 42s linear infinite;
+}
+
+.animate-gentle-sun {
+  animation: gentlePulse 6s ease-in-out infinite;
+}
+
+.animate-hero-drift {
+  animation: heroBannerDrift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-editorial-rise {
+  animation: editorialRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-shorts-marquee {
+  animation: marqueeScroll 36s linear infinite;
+  will-change: transform;
+}
+
+.shorts-marquee-wrap:hover .animate-shorts-marquee,
+.shorts-marquee-wrap:focus-within .animate-shorts-marquee {
+  animation-play-state: paused;
+}
+
+.animate-rashi-pop {
+  animation: rashiPopIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-slow-orbit,
+  .animate-counter-orbit,
+  .animate-gentle-sun,
+  .animate-hero-drift,
+  .animate-editorial-rise,
+  .animate-shorts-marquee,
+  .animate-rashi-pop,
+  .animate-gentle-float {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
